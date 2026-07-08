@@ -1,5 +1,7 @@
 # Burger King NL — Autotests
 
+[![CI](https://github.com/letuchikh/burgerking-autotests/actions/workflows/ci.yml/badge.svg)](https://github.com/letuchikh/burgerking-autotests/actions/workflows/ci.yml)
+
 UI-автотесты для раздела меню [burgerking.nl](https://www.burgerking.nl/menu/section-768cbd77-b5bf-48a5-975e-8a0a425347e1) на Selenide + JUnit 5, с отчётами Allure.
 
 ## Стек
