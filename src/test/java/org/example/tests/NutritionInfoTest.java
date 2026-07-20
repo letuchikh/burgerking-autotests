@@ -3,7 +3,7 @@ package org.example.tests;
 import com.codeborne.selenide.ex.UIAssertionError;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -13,16 +13,7 @@ public class NutritionInfoTest extends BaseTest {
     private static final int MAX_ATTEMPTS = 2;
 
     @ParameterizedTest(name = "Данные о КБЖУ для бургера \"{0}\" соответствуют открытому товару")
-    @ValueSource(strings = {
-            "whiskeymaster",
-            "whiskeymasterdouble",
-            "veggiewhiskeymaster",
-            "veggiewhiskeymasterdouble",
-            "barbecuemaster",
-            "barbecuemasterdouble",
-            "veggiebarbecuemaster",
-            "veggiebarbecuemasterdouble"
-    })
+    @MethodSource("org.example.data.Burgers#stream")
     @DisplayName("Данные о КБЖУ соответствуют открытому товару")
     void nutritionInfoMatchesSelectedProduct(String burgerName) {
         checkNutritionInfo(burgerName, 1);
