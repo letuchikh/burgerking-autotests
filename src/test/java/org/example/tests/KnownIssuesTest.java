@@ -1,5 +1,8 @@
 package org.example.tests;
 
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.logging.LogEntry;
@@ -14,10 +17,14 @@ import static com.codeborne.selenide.Selenide.webdriver;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 // Regression tests for bugs found on burgerking.nl; expected to stay red until BK fixes production.
+@Epic("Известные баги сайта (регресс)")
+@DisplayName("Известные баги сайта")
 public class KnownIssuesTest extends BaseTest {
 
     @Test
     @DisplayName("БАГ: невалидный SVG-атрибут height=\"auto\" не должен вызывать ошибки в консоли")
+    @Feature("Ошибки в консоли")
+    @Story("Невалидный SVG height=\"auto\"")
     void noInvalidSvgHeightAttributeErrors() {
         sleep(3000);
         List<LogEntry> svgErrors = webdriver().driver().getWebDriver().manage().logs().get(LogType.BROWSER)
@@ -31,6 +38,8 @@ public class KnownIssuesTest extends BaseTest {
 
     @Test
     @DisplayName("БАГ: картинки бургеров на странице меню не должны иметь пустой alt")
+    @Feature("Доступность")
+    @Story("Alt-текст картинок меню")
     void menuTileImagesHaveDescriptiveAltText() {
         sleep(2000);
         @SuppressWarnings("unchecked")

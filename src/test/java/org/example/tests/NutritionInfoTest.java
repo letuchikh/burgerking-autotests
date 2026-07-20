@@ -1,6 +1,9 @@
 package org.example.tests;
 
 import com.codeborne.selenide.ex.UIAssertionError;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -8,13 +11,17 @@ import org.junit.jupiter.params.provider.MethodSource;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@Epic("Функциональность меню")
+@Feature("Информация о КБЖУ")
+@DisplayName("КБЖУ")
 public class NutritionInfoTest extends BaseTest {
 
     private static final int MAX_ATTEMPTS = 2;
 
-    @ParameterizedTest(name = "Данные о КБЖУ для бургера \"{0}\" соответствуют открытому товару")
+    @ParameterizedTest(name = "— \"{0}\"")
     @MethodSource("org.example.data.Burgers#stream")
     @DisplayName("Данные о КБЖУ соответствуют открытому товару")
+    @Story("Соответствие данных открытому товару")
     void nutritionInfoMatchesSelectedProduct(String burgerName) {
         checkNutritionInfo(burgerName, 1);
     }
